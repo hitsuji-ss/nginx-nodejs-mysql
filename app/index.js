@@ -1,25 +1,7 @@
-const express = require("express");
-const mysql = require("mysql2");
-const app = express();
+const app = require("./app");
 
-const connection = mysql.createConnection({
-host: "db",
-user: process.env.MYSQL_USER,
-password: process.env.MYSQL_PASSWORD,
-database: process.env.MYSQL_DATABASE
-});
+const PORT = process.env.PORT || 3000;
 
-app.get("/health", (req, res) => {
-	res.send("OK");
-});
-
-app.get("/users", (req, res) => {
-	connection.query("SELECT * FROM users", (err, results) => {
-		if (err) return res.status(500).send(err);
-		res.json(results);
-	});
-});
-
-app.listen(3000, () => {
-	console.log("Server running on port 3000");
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
